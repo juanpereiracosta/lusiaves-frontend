@@ -51,7 +51,7 @@
               </v-col>
               <v-col cols="12">
                 <v-row no-gutters justify="center">
-                  <v-btn class="text-body-1 text-secondary text-decoration-underline" variant="text">
+                  <v-btn color="red" class="text-body-1 text-decoration-underline" variant="text">
                     <template #default>
                       {{ $t('login.forgot') }}
                       <DialogsForgotPassword />
