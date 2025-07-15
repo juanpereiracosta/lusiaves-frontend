@@ -1,5 +1,66 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  compatibilityDate: '2025-05-15',
+  compatibilityDate: '2024-11-01',
   devtools: { enabled: true },
+  ssr: false,
+  modules: [
+    'vuetify-nuxt-module',
+    '@sidebase/nuxt-auth',
+    '@nuxtjs/i18n',
+    '@nuxt/icon',
+  ],
+  app: {
+    // Look into HeadAndMeta.vue for the rest
+    head: {
+      meta: [{ charset: 'utf-8' }], // defaulted by nuxt
+      titleTemplate: '%s',
+      title: 'APP Name',
+    },
+  },
+
+  // Dev Config Override
+  $development: {
+    devtools: { enabled: false },
+    auth: {
+      baseURL: 'http://localhost:17000/api/',
+    },
+  },
+
+  i18n: {
+    vueI18n: '../configs/i18n.config.ts',
+  },
+  vuetify: {
+    moduleOptions: {
+      includeTransformAssetsUrls: true,
+    },
+
+    vuetifyOptions: './configs/vuetify.config.ts',
+  },
+  // Nuxt Auth module
+  auth: {
+    // Uncomment to force authentication
+    globalAppMiddleware: false,
+    provider: {
+      type: 'local',
+      pages: {
+        login: '/login',
+      },
+      endpoints: {
+        signIn: { path: 'login', method: 'post' },
+        signOut: { path: 'logout', method: 'delete' },
+        signUp: undefined,
+        getSession: { path: 'whois', method: 'get' },
+      },
+      token: { signInResponseTokenPointer: '/tokenData/token', maxAgeInSeconds: 60 * 60 },
+
+      session: {
+        dataType: {
+          id: 'number',
+          name: 'string',
+          email: 'string',
+          role: '"admin"',
+        },
+      },
+    },
+  },
 })

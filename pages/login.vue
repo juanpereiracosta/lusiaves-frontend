@@ -1,69 +1,86 @@
 <template>
-  <v-app>
-    <div class="login-background">
-      <v-container class="fill-height" fluid>
-        <v-row align="center" justify="center" class="h-100">
-          <v-col cols="12" sm="8" md="4">
-            <v-card class="login-card py-8 px-6" flat>
-              <!-- Logo placeholder -->
-              <div class="logo-placeholder mb-8 d-flex align-center justify-center">
-                <img src="@/assets/lusiaves-logotipo.png" width="300" alt="Logo">
-              </div>
-              <!-- Email input -->
-              <v-text-field
-                class="mb-4"
-                prepend-inner-icon="mdi-account"
-                placeholder="Email"
-                variant="outlined"
-                color="black"
-                hide-details
-                :style="{ color: 'black' }"
-                input-class="black--text"
-              />
-              <!-- Password input -->
-              <v-text-field
-                class="mb-6"
-                prepend-inner-icon="mdi-lock"
-                placeholder="Password"
-                variant="outlined"
-                color="black"
-                hide-details
-                type="password"
-                :style="{ color: 'black' }"
-                input-class="black--text"
-              />
-              <!-- Login button -->
-              <v-btn
-                block
-                class="login-btn"
-                color="red darken-2"
-                size="large"
-                elevation="2"
-              >
-                Login
-              </v-btn>
-            </v-card>
-          </v-col>
-        </v-row>
-      </v-container>
-    </div>
-  </v-app>
+  <div class="login-page">
+    <span class="language-selector">
+      <LayoutLanguageSelector />
+    </span>
+    <v-row justify="center" align-content="center" class="h-screen">
+      <v-card width="400px" elevation="2" class="bg-white">
+        <!-- Logo -->
+        <v-card-text>
+          <v-img :src="theme.global.current.value.dark ? LogoPngDark : LogoPngLight" height="150px" contain class="my-5" />
+
+          <!-- Username/Password Inputs -->
+          <!-- TODO change keyup event, use native form submit -->
+          <!-- TODO use form validation libraries -->
+          <v-form class="pa-4" @keyup.enter="handleLogin">
+            <v-row justify="center" align-content="space-around">
+              <v-col cols="12">
+                <v-text-field
+                  v-model="email" hide-details :placeholder="$t('login.email')" required density="compact"
+                  variant="outlined" color="primary-darken-1"
+                >
+                  <template #prepend-inner>
+                    <v-icon color="red">
+                      mdi-account
+                    </v-icon>
+                  </template>
+                </v-text-field>
+              </v-col>
+              <v-col cols="12">
+                <v-text-field
+                  v-model="password" hide-details :placeholder="$t('login.password')"
+                  :type="showPassword ? 'text' : 'password'" clearable required density="compact"
+                  variant="outlined" color="primary-darken-1"
+                >
+                  <template #prepend-inner>
+                    <v-icon color="red">
+                      mdi-lock
+                    </v-icon>
+                  </template>
+                  <template #append-inner>
+                    <v-icon color="red" @click="showPassword = !showPassword">
+                      {{ showPassword ? 'mdi-eye-off' : 'mdi-eye' }}
+                    </v-icon>
+                  </template>
+                </v-text-field>
+              </v-col>
+              <v-col cols="12">
+                <v-btn block :disabled="disableSubmit" color="red darken" @click="handleLogin">
+                  {{ $t('login.login') }}
+                </v-btn>
+              </v-col>
+              <v-col cols="12">
+                <v-row no-gutters justify="center">
+                  <v-btn class="text-body-1 text-secondary text-decoration-underline" variant="text">
+                    <template #default>
+                      {{ $t('login.forgot') }}
+                      <DialogsForgotPassword />
+                    </template>
+                  </v-btn>
+                </v-row>
+              </v-col>
+            </v-row>
+          </v-form>
+        </v-card-text>
+      </v-card>
+    </v-row>
+  </div>
 </template>
 
-<!-- <script setup lang="ts">
-const theme = useTheme()
-// import LogoPngDark from 'assets/img/logo.png'
-// import LogoPngLight from 'assets/img/logo-colors.png'
+<script setup lang="ts">
 import type { Credentials } from '~/types/auth'
-import { useTheme } from 'vuetify'
+import LogoPngDark from 'assets/img/logo.png'
+import LogoPngLight from 'assets/img/lusiaves-logotipo.png'
 
-// definePageMeta({
-//     layout: 'login',
-//     auth: {
-//         unauthenticatedOnly: true,
-//         navigateAuthenticatedTo: '/',
-//     },
-// })
+const theme = useTheme()
+
+definePageMeta({
+  layout: 'login',
+  auth: {
+    unauthenticatedOnly: true,
+    navigateAuthenticatedTo: '/',
+  },
+})
 
 const email = ref<string | null>(null)
 const password = ref<string | null>(null)
@@ -73,56 +90,26 @@ const { signIn } = useAuth()
 
 // Login
 async function handleLogin() {
-    const credentials = {
-        email: email.value,
-        password: password.value,
-    }
-    try {
-        // This sends a POST request to the `auth.provider.endpoints.signIn` endpoint with `credentials` as the body
-        await signIn(credentials as Credentials, { callbackUrl: '/projects' })
-    }
-    catch (error) {
-        console.error('Error trying to login!')
-    }
+  const credentials = {
+    email: email.value,
+    password: password.value,
+  }
+  try {
+    // This sends a POST request to the `auth.provider.endpoints.signIn` endpoint with `credentials` as the body
+    await signIn(credentials as Credentials, { callbackUrl: '/home' })
+  }
+  catch (error) {
+    console.error('Error trying to login!', error)
+  }
 }
-</script> -->
+</script>
 
 <style scoped>
-.login-background {
-  background: #d45656; 
-  min-height: 100vh;
-  width: 100vw;
+.language-selector {
+  position: absolute;
+  right: 1%;
 }
-
-.login-card {
-  background: #fff !important;
-  border-radius: 10px;
-  box-shadow: 0 2px 24px rgba(0,0,0,0.08);
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-}
-
-.logo-placeholder {
-  min-height: 70px;
-}
-
-.v-text-field input,
-.v-text-field .v-label,
-.v-text-field .v-field__input,
-.v-text-field .v-icon {
-  color: #111 !important;
-}
-
-.v-text-field .v-field {
-  border-color: #111 !important;
-}
-
-.login-btn {
-  background: #c62828 !important;
-  color: #fff !important;
-  font-weight: 600;
-  letter-spacing: 1px;
-  border-radius: 10px;
+.login-page {
+  background-color: rgb(248, 102, 102);
 }
 </style>

@@ -1,7 +1,7 @@
 <template>
   <v-app>
-    <NuxtLayout>
-      <NuxtPage />
-    </NuxtLayout>
+    <nuxt-layout>
+      <nuxt-page />
+    </nuxt-layout>
   </v-app>
 </template>

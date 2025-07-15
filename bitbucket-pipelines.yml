@@ -1,0 +1,37 @@
+image: atlassian/default-image:4
+
+pipelines:
+  branches:
+    main:
+      - step:
+          name: build docker image and push to registry
+          script:
+            - docker login -u $REGISTRY_USER -p $REGISTRY_PASSWORD registry.abkaizen.com
+            - docker pull registry.abkaizen.com/{project}:latest
+            - docker build -t registry.abkaizen.com/{project}:latest .
+            - docker push registry.abkaizen.com/{project}:latest
+          services:
+            - docker
+
+      - step:
+          name: deploy to staging server
+          clone:
+            enabled: false
+          # trigger: manual
+          deployment: staging
+          script:
+            - ssh $SSH_USER@$SSH_HOST "cd sa-ansible; ansible-playbook $STAGING_DEPLOY_PLAYBOOK"
+
+      # - step:
+      #     name: deploy to production server
+      #     clone:
+      #       enabled: false
+      #     trigger: manual
+      #     deployment: production
+      #     script:
+      #       - ssh $SSH_USER@$SSH_HOST "cd sa-ansible; ansible-playbook $PRODUCTION_DEPLOY_PLAYBOOK"
+
+definitions:
+  services:
+    docker:
+      memory: 2048
