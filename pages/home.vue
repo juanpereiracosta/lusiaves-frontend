@@ -1,52 +1,33 @@
 <template>
   <LayoutHeader />
   <v-card
-    class="d-flex align-center justify-space-between"
-    width="100%"
-    height="80px"
-    color="#ffffff"
-    style="border: solid 1px color(srgb red green blue)"
-  >
-    <span class="ml-7" style="color: gray">0. UPLOAD DE TODOS OS FICHEIROS</span>
-    <v-btn
-      color="#e20514"
-      class="white--text mr-5"
-      width="140px"
-      height="40px"
-      @click="fileInputRef?.click()"
-    >
-      UPLOAD
-      <input
-        ref="fileInputRef"
-        type="file"
-        style="display: none;"
-        multiple
-        @change="onFileChange"
-      >
-    </v-btn>
-  </v-card>
-  <v-card
+    v-for="(card, idx) in cards"
+    :key="idx"
     class="d-flex align-center justify-space-between mt-1"
     width="100%"
     height="80px"
     color="#ffffff"
     style="border: solid 1px color(srgb red green blue)"
   >
-    <span class="ml-7" style="color: gray">0. UPLOAD DE TODOS OS FICHEIROS</span>
+    <span class="ml-7" style="color: gray">
+      {{ card.title }}</span>
+    <span v-if="card.lastUpload">
+      Último carregamento: {{ card.lastUpload }}
+    </span>
     <v-btn
       color="#e20514"
       class="white--text mr-5"
       width="140px"
       height="40px"
-      @click="fileInputRef?.click()"
+      @click="() => fileInputRefs[idx]?.click()"
     >
       UPLOAD
       <input
-        ref="fileInputRef"
+        :ref="(el) => fileInputRefs[idx] = el as HTMLInputElement"
         type="file"
         style="display: none;"
         multiple
-        @change="onFileChange"
+        @change="onFileChange(idx, $event)"
       >
     </v-btn>
   </v-card>
@@ -55,12 +36,24 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const fileInputRef = ref<HTMLInputElement | null>(null)
+const cards = ref<{ title: string, lastUpload: string | null }[]>([
+  { title: '0. UPLOAD DE TODOS OS FICHEIROS', lastUpload: null },
+  { title: '1. MÁQUINAS (REFERÊNCIAS)', lastUpload: null },
+  { title: '2. PROCESSO DE FABRICO', lastUpload: null },
+  { title: '3. PROCESSO DE EMBALAGEM', lastUpload: null },
+  { title: '4. DISPONIBILIDADE (MÁQUINAS)', lastUpload: null },
+  { title: '5. ORDENS DE ENCOMENDAS', lastUpload: null },
+  { title: '6. SETUP FABRICO', lastUpload: null },
+  { title: '7. SETUP EMBALAGEM', lastUpload: null },
+])
 
-function onFileChange(e: Event) {
+const fileInputRefs = ref<Array<HTMLInputElement | null>>([])
+
+function onFileChange(idx: number, e: Event) {
   const input = e.target as HTMLInputElement
-  if (input.files) {
-    console.log('Arquivos selecionados:', input.files)
+  if (input.files && input.files.length > 0) {
+    cards.value[idx].lastUpload = new Date().toLocaleString()
+    console.log(`Ficheiros carregados no card ${idx}:`, input.files)
   }
 }
 </script>
