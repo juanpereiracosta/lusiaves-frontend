@@ -1,31 +1,30 @@
 <template>
-  <v-container class="h-100">
-    <v-row align="center" justify="center" class="h-100">
-      <v-col cols="6" align="center">
-        <v-card>
-          <v-card-title>
-            <v-row no-gutters align="center">
-              <v-col cols="auto">
-                <v-img src="~/assets/img/logo.png" height="50" />
-              </v-col>
-              <v-col>
-                <h2 class="text-h5">
-                  Home
-                </h2>
-              </v-col>
-            </v-row>
-          </v-card-title>
-          <v-card-text>
-            <v-row no-gutters>
-              <v-col cols="12">
-                <p class="text-body-1">
-                  Welcome to the home page
-                </p>
-              </v-col>
-            </v-row>
-          </v-card-text>
-        </v-card>
-      </v-col>
-    </v-row>
-  </v-container>
+  <LayoutHeader />
+  <v-card class="d-flex align-center justify-space-between " width="100%">
+    <span class="ml-5">0. Upload de todos os ficheiros</span>
+    <v-file-input
+      hide-details
+      show-size
+      accept="*"
+      prepend-icon=""
+      label="UPLOAD"
+      style="max-width: 150px;"
+      color="#D32F2F"
+      class="upload-btn"
+      @change="onFileChange"
+    />
+  </v-card>
 </template>
+
+<script setup lang ="ts">
+function onFileChange(files: any) {
+  console.log('Arquivo carregado:', files)
+}
+</script>
+
+<style scoped>
+.upload-btn {
+  background-color: #d32f2f !important;
+  color: #fff !important;
+}
+</style>

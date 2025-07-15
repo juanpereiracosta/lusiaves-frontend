@@ -22,7 +22,7 @@ export default defineNuxtConfig({
   $development: {
     devtools: { enabled: false },
     auth: {
-      baseURL: 'http://localhost:17000/api/',
+      baseURL: 'http://localhost:16400/api/',
     },
   },
 

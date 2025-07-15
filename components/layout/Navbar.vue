@@ -1,5 +1,6 @@
+<!-- eslint-disable vue/valid-template-root -->
 <template>
-  <v-app-bar height="48" flat color="transparent">
+  <!-- <v-app-bar height="48" flat color="transparent">
     <v-row justify="end" align="center" no-gutters>
       <v-col cols="auto">
         <v-btn icon size="small" @click="toggleTheme">
@@ -20,25 +21,25 @@
         </v-btn>
       </v-col>
     </v-row>
-  </v-app-bar>
+  </v-app-bar> -->
 </template>
 
 <script lang="ts" setup>
-const { data, signOut } = useAuth()
-const theme = useTheme()
+// const { data, signOut } = useAuth()
+// const theme = useTheme()
 
-function toggleTheme() {
-  theme.global.name.value = theme.global.current.value.dark ? 'light' : 'dark'
-}
+// function toggleTheme() {
+//   theme.global.name.value = theme.global.current.value.dark ? 'light' : 'dark'
+// }
 
-async function handleLogout() {
-  try {
-    localStorage.removeItem('branch')
+// async function handleLogout() {
+//   try {
+//     localStorage.removeItem('branch')
 
-    await signOut({ callbackUrl: '/login', external: true })
-  }
-  catch (error) {
-    console.error('Erro ao tentar fazer logout!', error)
-  }
-}
+//     await signOut({ callbackUrl: '/login', external: true })
+//   }
+//   catch (error) {
+//     console.error('Erro ao tentar fazer logout!', error)
+//   }
+// }
 </script>

@@ -1,5 +1,6 @@
+<!-- eslint-disable vue/valid-template-root -->
 <template>
-  <v-navigation-drawer permanent app width="300">
+  <!-- <v-navigation-drawer permanent app width="0">
     <v-img :src="theme.global.current.value.dark ? LogoPngDark : LogoPngLight" height="120px" contain class="my-8" />
     <v-divider />
     <v-container>
@@ -17,47 +18,47 @@
         {{ $t(option.label) }}
       </v-btn>
     </v-container>
-  </v-navigation-drawer>
+  </v-navigation-drawer> -->
 </template>
 
 <script lang="ts" setup>
-import type { NavigationOption } from '~/types/navigation'
-import LogoPngLight from 'assets/img/logo-colors.png'
-import LogoPngDark from 'assets/img/logo.png'
+// import type { NavigationOption } from '~/types/navigation'
+// import LogoPngLight from 'assets/img/logo-colors.png'
+// import LogoPngDark from 'assets/img/logo.png'
 
-const theme = useTheme()
+// const theme = useTheme()
 
-const { data } = useAuth()
+// const { data } = useAuth()
 
-const menu = ref<NavigationOption[]>([
-  {
-    icon: 'mdi-monitor-dashboard',
-    route: '/home',
-    label: 'navigation.home',
-    roles: ['admin'],
-    selected: false,
-  },
-  {
-    icon: 'mdi-information-outline',
-    route: '/about',
-    label: 'navigation.about',
-    roles: ['admin'],
-    selected: false,
-  },
-])
+// const menu = ref<NavigationOption[]>([
+//   {
+//     icon: 'mdi-monitor-dashboard',
+//     route: '/home',
+//     label: 'navigation.home',
+//     roles: ['admin'],
+//     selected: false,
+//   },
+//   {
+//     icon: 'mdi-information-outline',
+//     route: '/about',
+//     label: 'navigation.about',
+//     roles: ['admin'],
+//     selected: false,
+//   },
+// ])
 
-watch(() => useRoute().fullPath, (newFullPath, oldFullPath) => {
-  if (newFullPath !== oldFullPath)
-    selectMenu(newFullPath)
-})
+// watch(() => useRoute().fullPath, (newFullPath, oldFullPath) => {
+//   if (newFullPath !== oldFullPath)
+//     selectMenu(newFullPath)
+// })
 
-function selectMenu(route: string) {
-  menu.value.filter(opt => opt.route === route ? opt.selected = true : opt.selected = false)
-}
+// function selectMenu(route: string) {
+//   menu.value.filter(opt => opt.route === route ? opt.selected = true : opt.selected = false)
+// }
 
-menu.value = menu.value.filter(menu => data.value && menu.roles.includes(data.value.role))
+// menu.value = menu.value.filter(menu => data.value && menu.roles.includes(data.value.role))
 
-selectMenu(useRoute().fullPath)
+// selectMenu(useRoute().fullPath)
 </script>
 
 <style></style>
