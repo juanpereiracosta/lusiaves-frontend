@@ -110,6 +110,6 @@ async function handleLogin() {
   right: 1%;
 }
 .login-page {
-  background-color: '#eeeeee';
+  background-color: #f4f4f4 !important;
 }
 </style>
