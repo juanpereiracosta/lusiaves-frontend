@@ -1,36 +1,39 @@
 <template>
   <LayoutHeader />
-  <v-card
-    v-for="(card, idx) in cards"
-    :key="idx"
-    class="d-flex align-center justify-space-between mt-1"
-    width="100%"
-    height="80px"
-    color="#ffffff"
-    style="border: solid 1px color(srgb red green blue)"
-  >
-    <span class="ml-7" style="color: gray">
-      {{ card.title }}</span>
-    <span v-if="card.lastUpload">
-      Último carregamento: {{ card.lastUpload }}
-    </span>
-    <v-btn
-      color="#e20514"
-      class="white--text mr-5"
-      width="140px"
-      height="40px"
-      @click="() => fileInputRefs[idx]?.click()"
+  <v-container class="mt-5">
+    <h2 style="margin-bottom: 20px; color: black; font-size: 30px;">Uploads</h2>
+    <v-card
+      v-for="(card, idx) in cards"
+      :key="idx"
+      class="d-flex align-center justify-space-between mt-1"
+      width="100%"
+      height="80px"
+      color="#ffffff"
+      style="border: solid 1px color(srgb red green blue)"
     >
-      UPLOAD
-      <input
-        :ref="(el) => fileInputRefs[idx] = el as HTMLInputElement"
-        type="file"
-        style="display: none;"
-        multiple
-        @change="onFileChange(idx, $event)"
+      <span class="ml-7" style="color: black; font-size: 14px;">
+        {{ card.title }}</span>
+      <span v-if="card.lastUpload" class="ml-7" style="color: gray; font-size: 14px;">
+        Atualizado: {{ card.lastUpload }}
+      </span>
+      <v-btn
+        color="#e20514"
+        class="white--text mr-5"
+        width="140px"
+        height="40px"
+        @click="() => fileInputRefs[idx]?.click()"
       >
-    </v-btn>
-  </v-card>
+        UPLOAD
+        <input
+          :ref="(el) => fileInputRefs[idx] = el as HTMLInputElement"
+          type="file"
+          style="display: none;"
+          multiple
+          @change="onFileChange(idx, $event)"
+        >
+      </v-btn>
+    </v-card>
+  </v-container>
 </template>
 
 <script setup lang="ts">
@@ -52,7 +55,8 @@ const fileInputRefs = ref<Array<HTMLInputElement | null>>([])
 function onFileChange(idx: number, e: Event) {
   const input = e.target as HTMLInputElement
   if (input.files && input.files.length > 0) {
-    cards.value[idx].lastUpload = new Date().toLocaleString()
+    const fullTime = new Date().toLocaleString()
+    cards.value[idx].lastUpload = fullTime.slice(0, -3)
     console.log(`Ficheiros carregados no card ${idx}:`, input.files)
   }
 }

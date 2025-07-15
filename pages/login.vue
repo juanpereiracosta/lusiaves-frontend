@@ -38,20 +38,20 @@
                     </v-icon>
                   </template>
                   <template #append-inner>
-                    <v-icon color="red" @click="showPassword = !showPassword">
+                    <v-icon color="#ca2533" @click="showPassword = !showPassword">
                       {{ showPassword ? 'mdi-eye-off' : 'mdi-eye' }}
                     </v-icon>
                   </template>
                 </v-text-field>
               </v-col>
               <v-col cols="12">
-                <v-btn block :disabled="disableSubmit" color="red darken" @click="handleLogin">
+                <v-btn block :disabled="disableSubmit" color="#ca2533" @click="handleLogin">
                   {{ $t('login.login') }}
                 </v-btn>
               </v-col>
               <v-col cols="12">
                 <v-row no-gutters justify="center">
-                  <v-btn color="red" class="text-body-1 text-decoration-underline" variant="text">
+                  <v-btn color="#ca2533" class="text-body-1 text-decoration-underline" variant="text">
                     <template #default>
                       {{ $t('login.forgot') }}
                       <DialogsForgotPassword />
@@ -110,6 +110,6 @@ async function handleLogin() {
   right: 1%;
 }
 .login-page {
-  background-color: rgb(248, 102, 102);
+  background-color: '#eeeeee';
 }
 </style>
