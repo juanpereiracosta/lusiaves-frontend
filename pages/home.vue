@@ -21,7 +21,7 @@
       </span>
       <v-btn
         color="#e20514"
-        class="white--text mr-5"
+        class="white--text mr-7"
         width="140px"
         height="40px"
         @click="() => fileInputRefs[idx]?.click()"
