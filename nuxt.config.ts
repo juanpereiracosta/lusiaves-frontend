@@ -22,7 +22,7 @@ export default defineNuxtConfig({
   $development: {
     devtools: { enabled: false },
     auth: {
-      baseURL: 'http://localhost:16400/api/',
+      baseURL: 'http://localhost:16401/api/',
     },
   },
 
@@ -39,7 +39,7 @@ export default defineNuxtConfig({
   // Nuxt Auth module
   auth: {
     // Uncomment to force authentication
-    globalAppMiddleware: false,
+    globalAppMiddleware: true,
     provider: {
       type: 'local',
       pages: {
