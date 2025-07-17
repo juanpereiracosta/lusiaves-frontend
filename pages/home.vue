@@ -36,11 +36,15 @@
         >
       </v-btn>
     </v-card>
+    <v-snackbar v-model="snackbar.show" color="#e20514">
+      {{ snackbar.message }}
+    </v-snackbar>
   </v-container>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useOrderUpload } from '~/composables/useOrderUpload'
 
 const cards = ref<{ title: string, lastUpload: string | null }[]>([
   { title: '0. UPLOAD DE TODOS OS FICHEIROS', lastUpload: null },
@@ -50,20 +54,27 @@ const cards = ref<{ title: string, lastUpload: string | null }[]>([
   { title: '4. DADOS MESTRE', lastUpload: null },
 ])
 
+const snackbar = ref({ show: false, message: '', color: '' })
+
 // Refs for file input elements
 const fileInputRefs = ref<Array<HTMLInputElement | null>>([])
 
 // Function to handle file input change
-function onFileChange(idx: number, e: Event) {
+async function onFileChange(idx: number, e: Event) {
   const input = e.target as HTMLInputElement
-  if (input.files && input.files.length > 0) {
-    const fullTime = new Date().toLocaleString()
+  if (input.files?.length) {
+    const { uploadOrders } = useOrderUpload()
+    const result = await uploadOrders(input.files[0])
 
-    // Update the last upload time for the card
-    cards.value[idx].lastUpload = fullTime.slice(0, -3)
+    snackbar.value = {
+      show: true,
+      message: result.message,
+      color: result.success ? 'success' : 'error',
+    }
 
-    // Log the files for debugging
-    console.log(`Ficheiros carregados no card ${idx}:`, input.files)
+    if (result.success) {
+      cards.value[idx].lastUpload = new Date().toLocaleTimeString()
+    }
   }
 }
 </script>
