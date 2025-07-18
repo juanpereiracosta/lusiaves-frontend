@@ -78,7 +78,7 @@ definePageMeta({
   layout: 'login',
   auth: {
     unauthenticatedOnly: true,
-    navigateAuthenticatedTo: '/',
+    navigateAuthenticatedTo: '/home',
   },
 })
 
