@@ -47,7 +47,7 @@ import { ref } from 'vue'
 import { useOrderUpload } from '~/composables/useOrderUpload'
 
 const cards = ref<{ title: string, lastUpload: string | null }[]>([
-  { title: '0. UPLOAD DE TODOS OS FICHEIROS', lastUpload: null },
+  // { title: '0. UPLOAD DE TODOS OS FICHEIROS', lastUpload: null },
   { title: '1. ENCOMENDAS AVIPRONTO + AVISABOR', lastUpload: null },
   { title: '2. ENCOMENDAS LUSIAVES', lastUpload: null },
   { title: '3. MTECH - CRESCIMENTOS DOS BANDOS', lastUpload: null },
@@ -64,6 +64,9 @@ async function onFileChange(idx: number, e: Event) {
   const input = e.target as HTMLInputElement
   if (input.files?.length) {
     const { uploadOrders } = useOrderUpload()
+
+    // Map each card to its upload type
+    // const uploadTypes = ['all', 'avipronto_avisabor', 'lusiaves', 'mtech', 'master_data']
     const result = await uploadOrders(input.files[0])
 
     snackbar.value = {
@@ -77,4 +80,9 @@ async function onFileChange(idx: number, e: Event) {
     }
   }
 }
+
+onMounted(() => {
+  // Initialize file input refs
+  fileInputRefs.value = Array.from({ length: cards.value.length }).fill(null) as (HTMLInputElement | null)[]
+})
 </script>

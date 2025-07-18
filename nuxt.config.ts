@@ -51,7 +51,8 @@ export default defineNuxtConfig({
         signUp: undefined,
         getSession: { path: 'whois', method: 'get' },
       },
-      token: { signInResponseTokenPointer: '/tokenData/token', maxAgeInSeconds: 60 * 60 },
+      token:
+      { signInResponseTokenPointer: '/tokenData/token', maxAgeInSeconds: 60 * 60, type: 'Bearer' },
 
       session: {
         dataType: {

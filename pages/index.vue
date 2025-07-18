@@ -1,5 +1,5 @@
 <template>
-  teste
+  d
 </template>
 
 <script lang="ts" setup>
