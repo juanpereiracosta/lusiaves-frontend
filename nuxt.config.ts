@@ -60,6 +60,7 @@ export default defineNuxtConfig({
           name: 'string',
           email: 'string',
           role: '"admin"',
+          token: 'string',
         },
       },
     },

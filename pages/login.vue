@@ -5,7 +5,6 @@
     </span>
     <v-row justify="center" align-content="center" class="h-screen">
       <v-card width="400px" elevation="2" class="bg-white">
-        <!-- Logo -->
         <v-card-text>
           <v-img :src="theme.global.current.value.dark ? LogoPngDark : LogoPngLight" height="150px" contain class="my-5" />
 
