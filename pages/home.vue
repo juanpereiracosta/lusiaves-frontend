@@ -44,10 +44,14 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useOrderUpload } from '~/composables/useOrderUpload'
+
+import { useOrderAvipronto } from '~/composables/useOrderAvipronto'
+import { useOrderLusiaves } from '~/composables/useOrderLusiaves'
+
+const { uploadAvipronto } = useOrderAvipronto()
+const { uploadLusiaves } = useOrderLusiaves()
 
 const cards = ref<{ title: string, lastUpload: string | null }[]>([
-  // { title: '0. UPLOAD DE TODOS OS FICHEIROS', lastUpload: null },
   { title: '1. ENCOMENDAS AVIPRONTO + AVISABOR', lastUpload: null },
   { title: '2. ENCOMENDAS LUSIAVES', lastUpload: null },
   { title: '3. MTECH - CRESCIMENTOS DOS BANDOS', lastUpload: null },
@@ -59,26 +63,33 @@ const snackbar = ref({ show: false, message: '', color: '' })
 // Refs for file input elements
 const fileInputRefs = ref<Array<HTMLInputElement | null>>([])
 
-// Function to handle file input change
+function showResult(idx: number, result: any) {
+  snackbar.value = {
+    show: true,
+    message: result.message || 'Upload successful',
+    color: result.success ? 'success' : 'error',
+  }
+}
+
+async function handleAviprontoUpload(file: File) {
+  const result = await uploadAvipronto(file)
+  showResult(0, result) // Avipronto card index
+}
+
+async function handleLusiavesUpload(file: File) {
+  const result = await uploadLusiaves(file)
+  showResult(1, result) // Lusiaves card index
+}
+
 async function onFileChange(idx: number, e: Event) {
   const input = e.target as HTMLInputElement
-  if (input.files?.length) {
-    const { uploadOrders } = useOrderUpload()
+  if (!input.files?.length)
+    return
 
-    // Map each card to its upload type
-    // const uploadTypes = ['all', 'avipronto_avisabor', 'lusiaves', 'mtech', 'master_data']
-    const result = await uploadOrders(input.files[0])
-
-    snackbar.value = {
-      show: true,
-      message: result.message,
-      color: result.success ? 'success' : 'error',
-    }
-
-    if (result.success) {
-      cards.value[idx].lastUpload = new Date().toLocaleTimeString()
-    }
-  }
+  if (idx === 0)
+    await handleAviprontoUpload(input.files[0])
+  else if (idx === 1)
+    await handleLusiavesUpload(input.files[0])
 }
 
 onMounted(() => {
