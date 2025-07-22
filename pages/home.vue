@@ -45,11 +45,13 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
+import { useMtech } from '~/composables/useMtech'
 import { useOrderAvipronto } from '~/composables/useOrderAvipronto'
 import { useOrderLusiaves } from '~/composables/useOrderLusiaves'
 
 const { uploadAvipronto } = useOrderAvipronto()
 const { uploadLusiaves } = useOrderLusiaves()
+const { uploadMtech } = useMtech()
 
 const cards = ref<{ title: string, lastUpload: string | null }[]>([
   { title: '1. ENCOMENDAS AVIPRONTO + AVISABOR', lastUpload: null },
@@ -81,6 +83,11 @@ async function handleLusiavesUpload(file: File) {
   showResult(1, result) // Lusiaves card index
 }
 
+async function handleMtechUpload(file: File) {
+  const result = await uploadMtech(file)
+  showResult(2, result) // Mtech card index
+}
+
 async function onFileChange(idx: number, e: Event) {
   const input = e.target as HTMLInputElement
   if (!input.files?.length)
@@ -90,6 +97,8 @@ async function onFileChange(idx: number, e: Event) {
     await handleAviprontoUpload(input.files[0])
   else if (idx === 1)
     await handleLusiavesUpload(input.files[0])
+  else if (idx === 2)
+    await handleMtechUpload(input.files[0])
 }
 
 onMounted(() => {
