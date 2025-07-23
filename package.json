@@ -1,0 +1,29 @@
+{
+  "name": "nuxt-app",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@date-io/luxon": "^3.2.0",
+    "@nuxt/icon": "^1.10.3",
+    "@nuxtjs/i18n": "^9.2.0",
+    "@sidebase/nuxt-auth": "^0.10.0",
+    "eslint-plugin-format": "^1.0.1",
+    "luxon": "^3.6.1",
+    "next-auth": "~4.21.1",
+    "nuxt": "^3.15.2",
+    "vue": "latest",
+    "vue-router": "latest",
+    "vuetify-nuxt-module": "^0.18.3"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^4.13.2",
+    "eslint": "^9.27.0"
+  }
+}
