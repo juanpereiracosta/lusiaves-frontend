@@ -1,6 +1,7 @@
 export function useMasterData() {
   const auth = useAuth()
 
+  // Function to upload master data files
   const uploadMasterData = async (file: File) => {
     const formData = new FormData()
     formData.append('file', file)

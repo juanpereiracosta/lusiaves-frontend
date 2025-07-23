@@ -27,6 +27,7 @@ export function useOrderAvipronto() {
     return { valid: true }
   }
 
+  // Function to upload Avipronto files
   const uploadAvipronto = async (file: File) => {
     const ext = file.name.split('.').pop()?.toLowerCase()
     if (!['xlsx', 'xls'].includes(ext || '')) {
