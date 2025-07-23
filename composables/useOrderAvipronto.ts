@@ -3,6 +3,7 @@ import * as XLSX from 'xlsx'
 export function useOrderAvipronto() {
   const auth = useAuth()
 
+  // Function to validate order numbers in the uploaded file
   const validateOrderNumbers = async (file: File) => {
     const data = await new Promise<any[]>((resolve) => {
       const reader = new FileReader()

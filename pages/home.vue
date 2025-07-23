@@ -58,14 +58,7 @@ const { uploadLusiaves } = useOrderLusiaves()
 const { uploadMtech } = useMtech()
 const { uploadMasterData } = useMasterData()
 
-interface Card {
-  title: string
-  lastUpload: string | null
-  userName: string | null
-  type: string
-}
-
-const cards = ref<Card[]>([
+const cards = ref([
   {
     title: '1. ENCOMENDAS AVIPRONTO + AVISABOR',
     lastUpload: null,
@@ -99,8 +92,10 @@ const snackbar = ref({
   timeout: 6000,
 })
 
+// Refs for file inputs
 const fileInputRefs = ref<Array<HTMLInputElement | null>>([])
 
+// Function to show snackbar with result message
 function showResult(result: any) {
   snackbar.value = {
     show: true,
@@ -112,6 +107,7 @@ function showResult(result: any) {
     loadLastUploads()
 }
 
+// Function to handle file input change
 async function onFileChange(idx: number, e: Event) {
   const input = e.target as HTMLInputElement
   if (!input.files?.length)
@@ -140,13 +136,14 @@ async function onFileChange(idx: number, e: Event) {
   }
 }
 
+// Function to load last uploads for each card
 async function loadLastUploads() {
   try {
     const token = auth.data.value?.token || useCookie('auth.token').value
     if (!token)
       return
 
-    const data = await $fetch('http://localhost:16401/api/uploads/last', {
+    const { data } = await $fetch('http://localhost:16401/api/uploads/last', {
       headers: { Authorization: `Bearer ${token}` },
     })
 
@@ -176,6 +173,7 @@ async function loadLastUploads() {
   }
 }
 
+// Function to format date string
 function formatDate(dateString: string) {
   try {
     return new Date(dateString).toLocaleString('pt-BR', {

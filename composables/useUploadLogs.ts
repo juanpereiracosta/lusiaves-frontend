@@ -1,6 +1,7 @@
 export function useUploadLogs() {
   const auth = useAuth()
 
+  // Function to fetch the last uploads
   const fetchLastUploads = async () => {
     const token = auth.data.value?.token || useCookie('auth.token').value
 

@@ -3,39 +3,38 @@ export function useMtech() {
 
   // Function to upload Mtech files
   const uploadMtech = async (file: File) => {
+    const ext = file.name.split('.').pop()?.toLowerCase()
+    if (!['xlsx', 'xls'].includes(ext || '')) {
+      return { success: false, message: 'Extensão de ficheiro inválida. Por favor, utilize .xlsx ou .xls' }
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      return { success: false, message: 'Ficheiro muito grande (máximo 10MB)' }
+    }
+
     const formData = new FormData()
     formData.append('file', file)
 
     const token = auth.data.value?.token || useCookie('auth.token').value
 
     if (!token) {
-      return {
-        success: false,
-        message: 'Não autenticado. Faça login novamente.',
-        error: 'Missing authentication token',
-      }
+      return { success: false, message: 'Não autenticado. Faça login novamente.' }
     }
 
     try {
       const response = await $fetch('http://localhost:16401/api/mteches/upload', {
         method: 'POST',
         body: formData,
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers: { Authorization: `Bearer ${token}` },
       })
 
-      return {
-        success: true,
-        message: 'Upload realizado com sucesso!',
-        data: response,
-      }
+      return { success: true, message: 'Upload realizado com sucesso!', data: response }
     }
-    catch (error) {
+    catch (error: any) {
       return {
         success: false,
-        message: 'Erro ao fazer upload',
-        error: error instanceof Error ? error.message : String(error),
+        message: error.data?.message || 'Erro ao processar ficheiro',
+        error: error.data,
       }
     }
   }
