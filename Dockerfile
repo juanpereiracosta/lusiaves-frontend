@@ -1,4 +1,4 @@
-FROM node:22.13.1 AS node-builder
+FROM node:22.17.1 AS node-builder
 
 # ARG TRANSMIT_URL='https://{{url}}.abkaizen.com'
 
@@ -13,7 +13,7 @@ ENV BASE_URL=/api
 
 RUN npm run generate
 
-FROM nginx:1.27-alpine
+FROM nginx:1.29-alpine
 
 EXPOSE 80
 COPY ./nginx.default.conf /etc/nginx/conf.d/default.conf

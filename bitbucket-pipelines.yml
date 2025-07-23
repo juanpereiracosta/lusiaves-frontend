@@ -7,9 +7,9 @@ pipelines:
           name: build docker image and push to registry
           script:
             - docker login -u $REGISTRY_USER -p $REGISTRY_PASSWORD registry.abkaizen.com
-            - docker pull registry.abkaizen.com/{project}:latest
-            - docker build -t registry.abkaizen.com/{project}:latest .
-            - docker push registry.abkaizen.com/{project}:latest
+            - docker pull registry.abkaizen.com/lusiaves-frontend:latest || true
+            - docker build -t registry.abkaizen.com/lusiaves-frontend:latest .
+            - docker push registry.abkaizen.com/lusiaves-frontend:latest
           services:
             - docker
 
