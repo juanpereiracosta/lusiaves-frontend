@@ -1,6 +1,7 @@
 export function useMtech() {
   const auth = useAuth()
 
+  // Function to upload Mtech files
   const uploadMtech = async (file: File) => {
     const formData = new FormData()
     formData.append('file', file)
