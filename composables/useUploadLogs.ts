@@ -1,27 +1,39 @@
-export function useUploadLogs() {
-  // const auth = useAuth()
+// interface UploadLog {
+//   content_type: string
+//   user_name: string
+//   uploaded_at: string
+// }
 
-  // Function to fetch the last uploads
-  const fetchLastUploads = async () => {
-    try {
-      const response = await $fetch('uploads/last', {
-        method: 'GET',
-        headers: {
-          // 'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-      })
+// interface ApiResponse {
+//   data: UploadLog[]
+//   success?: boolean
+// }
 
-      return response
-    }
-    catch (error) {
-      console.error('Erro ao buscar logs de upload:', error)
-      return null
-    }
-  }
+// export function useUploadLogs() {
+//   const lastUploads = ref<Record<string, { user_name: string, uploaded_at: string }>>({})
 
-  return {
-    fetchLastUploads,
-  }
-}
+//   const fetchLastUploads = async () => {
+//     try {
+//       const response = await $fetch<ApiResponse>('uploads/last', { // aqui o endpoint
+//         method: 'GET',
+//       })
+
+//       if (response.data) {
+//         response.data.forEach((upload) => {
+//           lastUploads.value[upload.content_type] = {
+//             user_name: upload.user_name,
+//             uploaded_at: upload.uploaded_at,
+//           }
+//         })
+//       }
+//     }
+//     catch (error) {
+//       console.error('Erro ao buscar logs de upload:', error)
+//     }
+//   }
+
+//   return {
+//     lastUploads,
+//     fetchLastUploads,
+//   }
+// }

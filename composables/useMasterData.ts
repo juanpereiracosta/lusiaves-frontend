@@ -24,9 +24,18 @@ export function useMasterData() {
       return { success: true, message: 'Upload realizado com sucesso!', data: response }
     }
     catch (error: any) {
+      let message = 'Erro ao processar ficheiro'
+
+      if (error.data?.message.includes('Material SAP')) {
+        message = error.data.message
+      }
+      else if (error.data?.message) {
+        message = error.data.message
+      }
+
       return {
         success: false,
-        message: error.data?.message || 'Erro ao processar ficheiro',
+        message,
         error: error.data,
       }
     }
