@@ -48,10 +48,10 @@
 </template>
 
 <script setup lang="ts">
-import { useAuth } from '#imports'
+// import { useAuth } from '#imports'
 import { onMounted, ref } from 'vue'
 
-const auth = useAuth()
+// const auth = useAuth()
 
 const { uploadAvipronto } = useOrderAvipronto()
 const { uploadLusiaves } = useOrderLusiaves()
@@ -139,12 +139,12 @@ async function onFileChange(idx: number, e: Event) {
 // Function to load last uploads for each card
 async function loadLastUploads() {
   try {
-    const token = auth.data.value?.token || useCookie('auth.token').value
-    if (!token)
-      return
+    // const token = auth.data.value?.token || useCookie('auth.token').value
+    // if (!token)
+    //   return
 
-    const { data } = await $fetch('http://localhost:16401/api/uploads/last', {
-      headers: { Authorization: `Bearer ${token}` },
+    const { data } = await $fetch('uploads/last', {
+      // headers: { Authorization: `Bearer ${token}` },
     })
 
     if (Array.isArray(data)) {
