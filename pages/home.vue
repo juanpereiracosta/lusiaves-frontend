@@ -149,8 +149,9 @@ async function loadLastUploads() {
   try {
     const { data } = await $fetch('uploads/last')
 
+    const uploads = Array.isArray(data) ? data : []
     cards.value.forEach((card) => {
-      const upload = data?.find(u => u.content_type === card.type)
+      const upload = uploads.find((u: { content_type: string }) => u.content_type === card.type)
       card.lastUpload = upload ? formatDate(upload.uploaded_at) : null
       card.userName = upload?.user_name || null
     })
