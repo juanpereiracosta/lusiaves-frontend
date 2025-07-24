@@ -61,25 +61,25 @@ const { uploadMasterData } = useMasterData()
 const cards = ref([
   {
     title: '1. ENCOMENDAS AVIPRONTO + AVISABOR',
-    lastUpload: null,
+    lastUpload: null as string | null,
     userName: null,
     type: 'avipronto_avisabor',
   },
   {
     title: '2. ENCOMENDAS LUSIAVES',
-    lastUpload: null,
+    lastUpload: null as string | null,
     userName: null,
     type: 'lusiaves',
   },
   {
     title: '3. MTECH - CRESCIMENTOS DOS BANDOS',
-    lastUpload: null,
+    lastUpload: null as string | null,
     userName: null,
     type: 'mtech',
   },
   {
     title: '4. DADOS MESTRE',
-    lastUpload: null,
+    lastUpload: null as string | null,
     userName: null,
     type: 'master_data',
   },
@@ -143,7 +143,7 @@ async function loadLastUploads() {
     // if (!token)
     //   return
 
-    const { data } = await $fetch('uploads/last', {
+    const data = await $fetch('uploads/last', {
       // headers: { Authorization: `Bearer ${token}` },
     })
 
