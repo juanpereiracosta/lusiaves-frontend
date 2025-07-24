@@ -48,10 +48,10 @@
 </template>
 
 <script setup lang="ts">
-import { useAuth } from '#imports'
+// import { useAuth } from '#imports'
 import { onMounted, ref } from 'vue'
 
-const auth = useAuth()
+// const auth = useAuth()
 
 const { uploadAvipronto } = useOrderAvipronto()
 const { uploadLusiaves } = useOrderLusiaves()
@@ -61,25 +61,25 @@ const { uploadMasterData } = useMasterData()
 const cards = ref([
   {
     title: '1. ENCOMENDAS AVIPRONTO + AVISABOR',
-    lastUpload: null,
+    lastUpload: null as string | null,
     userName: null,
     type: 'avipronto_avisabor',
   },
   {
     title: '2. ENCOMENDAS LUSIAVES',
-    lastUpload: null,
+    lastUpload: null as string | null,
     userName: null,
     type: 'lusiaves',
   },
   {
     title: '3. MTECH - CRESCIMENTOS DOS BANDOS',
-    lastUpload: null,
+    lastUpload: null as string | null,
     userName: null,
     type: 'mtech',
   },
   {
     title: '4. DADOS MESTRE',
-    lastUpload: null,
+    lastUpload: null as string | null,
     userName: null,
     type: 'master_data',
   },
@@ -139,12 +139,12 @@ async function onFileChange(idx: number, e: Event) {
 // Function to load last uploads for each card
 async function loadLastUploads() {
   try {
-    const token = auth.data.value?.token || useCookie('auth.token').value
-    if (!token)
-      return
+    // const token = auth.data.value?.token || useCookie('auth.token').value
+    // if (!token)
+    //   return
 
-    const { data } = await $fetch('http://localhost:16401/api/uploads/last', {
-      headers: { Authorization: `Bearer ${token}` },
+    const data = await $fetch('uploads/last', {
+      // headers: { Authorization: `Bearer ${token}` },
     })
 
     if (Array.isArray(data)) {
