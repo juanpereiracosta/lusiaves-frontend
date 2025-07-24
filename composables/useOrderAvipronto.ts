@@ -1,7 +1,7 @@
 import * as XLSX from 'xlsx'
 
 export function useOrderAvipronto() {
-  const auth = useAuth()
+  // const auth = useAuth()
 
   // Function to validate order numbers in the uploaded file
   const validateOrderNumbers = async (file: File) => {
@@ -47,16 +47,10 @@ export function useOrderAvipronto() {
     try {
       const formData = new FormData()
       formData.append('file', file)
-      const token = auth.data.value?.token || useCookie('auth.token').value
 
-      if (!token) {
-        return { success: false, message: 'Não autenticado. Faça login novamente.' }
-      }
-
-      const response = await $fetch('http://localhost:16401/api/orders/avipronto-avisabor/upload', {
+      const response = await $fetch('orders/avipronto-avisabor/upload', {
         method: 'POST',
         body: formData,
-        headers: { Authorization: `Bearer ${token}` },
       })
 
       return { success: true, message: 'Upload realizado com sucesso!', data: response }

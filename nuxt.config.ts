@@ -32,6 +32,13 @@ export default defineNuxtConfig({
     },
   },
 
+  runtimeConfig: {
+    public: {
+      // eslint-disable-next-line node/prefer-global/process
+      baseURL: process.env.BASE_URL || 'http://localhost:16401/api',
+    },
+  },
+
   i18n: {
     vueI18n: '../configs/i18n.config.ts',
   },

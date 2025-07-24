@@ -1,5 +1,5 @@
 export function useMasterData() {
-  const auth = useAuth()
+  // const auth = useAuth()
 
   // Function to upload master data files
   const uploadMasterData = async (file: File) => {
@@ -15,17 +15,10 @@ export function useMasterData() {
     const formData = new FormData()
     formData.append('file', file)
 
-    const token = auth.data.value?.token || useCookie('auth.token').value
-
-    if (!token) {
-      return { success: false, message: 'Não autenticado. Faça login novamente.' }
-    }
-
     try {
-      const response = await $fetch('http://localhost:16401/api/master-data/upload', {
+      const response = await $fetch('master-data/upload', {
         method: 'POST',
         body: formData,
-        headers: { Authorization: `Bearer ${token}` },
       })
 
       return { success: true, message: 'Upload realizado com sucesso!', data: response }
