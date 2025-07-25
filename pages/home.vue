@@ -136,7 +136,7 @@ async function onFileChange(idx: number, e: Event) {
 // Function to load last uploads for each card
 async function loadLastUploads() {
   try {
-    const { data } = await $fetch('uploads/last')
+    const { data }: { data: any } = await $fetch('uploads/last')
 
     const uploads = Array.isArray(data) ? data : []
     cards.value.forEach((card) => {
