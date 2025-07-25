@@ -48,10 +48,7 @@
 </template>
 
 <script setup lang="ts">
-// import { useAuth } from '#imports'
 import { onMounted, ref } from 'vue'
-
-// const auth = useAuth()
 
 const { uploadAvipronto } = useOrderAvipronto()
 const { uploadLusiaves } = useOrderLusiaves()
@@ -62,25 +59,25 @@ const cards = ref([
   {
     title: '1. ENCOMENDAS AVIPRONTO + AVISABOR',
     lastUpload: null as string | null,
-    userName: null,
+    userName: null as string | null,
     type: 'avipronto_avisabor',
   },
   {
     title: '2. ENCOMENDAS LUSIAVES',
     lastUpload: null as string | null,
-    userName: null,
+    userName: null as string | null,
     type: 'lusiaves',
   },
   {
     title: '3. MTECH - CRESCIMENTOS DOS BANDOS',
     lastUpload: null as string | null,
-    userName: null,
+    userName: null as string | null,
     type: 'mtech',
   },
   {
     title: '4. DADOS MESTRE',
     lastUpload: null as string | null,
-    userName: null,
+    userName: null as string | null,
     type: 'master_data',
   },
 ])
@@ -139,37 +136,17 @@ async function onFileChange(idx: number, e: Event) {
 // Function to load last uploads for each card
 async function loadLastUploads() {
   try {
-    // const token = auth.data.value?.token || useCookie('auth.token').value
-    // if (!token)
-    //   return
+    const { data }: { data: any } = await $fetch('uploads/last')
 
-    const data = await $fetch('uploads/last', {
-      // headers: { Authorization: `Bearer ${token}` },
+    const uploads = Array.isArray(data) ? data : []
+    cards.value.forEach((card) => {
+      const upload = uploads.find((u: { content_type: string }) => u.content_type === card.type)
+      card.lastUpload = upload ? formatDate(upload.uploaded_at) : null
+      card.userName = upload?.user_name || null
     })
-
-    if (Array.isArray(data)) {
-      const latestByType = data.reduce((acc, log) => {
-        if (!acc[log.content_type] || new Date(log.uploaded_at) > new Date(acc[log.content_type].uploaded_at)) {
-          acc[log.content_type] = log
-        }
-        return acc
-      }, {})
-
-      cards.value.forEach((card) => {
-        const log = latestByType[card.type]
-        if (log) {
-          card.lastUpload = formatDate(log.uploaded_at)
-          card.userName = log.user_name || 'Utilizador não identificado'
-        }
-        else {
-          card.lastUpload = null
-          card.userName = null
-        }
-      })
-    }
   }
-  catch {
-    showResult({ success: false, message: 'Erro ao carregar histórico' })
+  catch (error) {
+    console.error('Erro ao carregar histórico:', error)
   }
 }
 
