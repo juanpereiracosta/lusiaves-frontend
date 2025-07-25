@@ -55,17 +55,6 @@ const { uploadLusiaves } = useOrderLusiaves()
 const { uploadMtech } = useMtech()
 const { uploadMasterData } = useMasterData()
 
-// interface UploadLogResponse {
-//   content_type: string
-//   user_name: string
-//   uploaded_at: string
-// }
-
-// interface ApiResponse {
-//   data: UploadLogResponse[]
-//   success?: boolean
-// }
-
 const cards = ref([
   {
     title: '1. ENCOMENDAS AVIPRONTO + AVISABOR',
