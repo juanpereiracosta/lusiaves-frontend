@@ -1,75 +1,24 @@
-# Nuxt Minimal Starter
+## Lusiaves Frontend
+A professional frontend part of a web app made for Lusiaves company to handle Excel file uploads.
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+## About the Frontend
+This frontend, built with Vue.js, Nuxt 3, Vuetify, and TypeScript, provides the user interface for uploading Excel files. It has four buttons, each allowing users to upload an Excel file destined for a specific table in the PostgreSQL database.
 
-## Setup
+## Users can:
+- Select and upload Excel files via a clean UI
+- Trigger data processing through the API
+- See the date and time of the last upload, as well as the user who uploaded it
+- Interact with responsive components styled with Vuetify
 
-Make sure to install dependencies:
+## Technologies
+- Framework: Vue.js, Nuxt 3
+- UI Library: Vuetify
+- Language: TypeScript
+- State Management & Routing: Nuxt built-in features
+- Communication: API requests to the backend server
 
-```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## Features
+- Four dedicated upload buttons for different Excel datasets
+- Excel file validation on frontend
+- Clean, responsive design with Vuetify
+- Integration with backend API for data submission
